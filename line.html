@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>D3 Line Chart</title>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+
+<body>
+  <h2>D3 Line Chart</h2>
+  <svg width="600" height="400"></svg>
+
+  <script>
+    const data = [
+      { year: 2018, value: 30 },
+      { year: 2019, value: 50 },
+      { year: 2020, value: 75 },
+      { year: 2021, value: 60 },
+      { year: 2022, value: 90 }
+    ];
+
+    const svg = d3.select("svg");
+    const width = 600, height = 400;
+    const margin = { top: 20, right: 20, bottom: 40, left: 50 };
+
+    const x = d3.scaleLinear()
+      .domain(d3.extent(data, d => d.year))
+      .range([margin.left, width - margin.right]);
+
+    const y = d3.scaleLinear()
+      .domain([0, d3.max(data, d => d.value)])
+      .range([height - margin.bottom, margin.top]);
+
+    const line = d3.line()
+      .x(d => x(d.year))
+      .y(d => y(d.value));
+
+    svg.append("path")
+      .datum(data)
+      .attr("fill", "none")
+      .attr("stroke", "blue")
+      .attr("stroke-width", 2)
+      .attr("d", line);
+
+    svg.append("g")
+      .attr("transform", `translate(0,${height - margin.bottom})`)
+      .call(d3.axisBottom(x).ticks(5).tickFormat(d3.format("d")));
+
+    svg.append("g")
+      .attr("transform", `translate(${margin.left},0)`)
+      .call(d3.axisLeft(y));
+  </script>
+</body>
+</html>
